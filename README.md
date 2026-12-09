@@ -1,4 +1,4 @@
-# somatic-umi-pipeline
+# umicons
 
 Snakemake workflow that turns UMI-tagged paired-end FASTQs into **molecule-level (consensus) reads** with [fgbio](https://github.com/fulcrumgenomics/fgbio), and measures **target depth before and after UMI collapsing** (mean, median, quartiles, % of target at given depths) with [mosdepth](https://github.com/brentp/mosdepth).
 
