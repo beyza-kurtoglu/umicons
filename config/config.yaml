@@ -1,0 +1,48 @@
+# ---- inputs -----------------------------------------------------------------
+samples: config/samples.tsv       # see README for the columns
+outdir: results
+tmp_dir: tmp
+
+# Reference FASTA (any human or other genome). A bwa index and .fai are built next to it if missing.
+ref: "/path/to/reference"
+
+# Target regions (BED), used for every sample unless a sample sets its own `target_bed`.
+# Leave empty ("") to compute depth over the whole genome instead.
+target_bed: "/path/to/your/bed"
+
+# Only needed if BED contig names cannot be matched automatically (chr1 <-> 1 is automatic).
+# Two columns: bed_name <TAB> reference_name. Example: resources/chr_map.tsv (GRCh38 RefSeq).
+contig_map: "resources/chr_map.tsv"
+
+# Whole-genome mode (no BED): only contigs at least this long are used.
+whole_genome_min_contig_length: 5000000
+
+# ---- UMI extraction (fgbio FastqToBam) --------------------------------------
+# Defaults for all samples; each can be overridden per sample in samples.tsv.
+library: my_library               # free-text label, e.g. the kit name
+platform: Agilent
+# One read structure per FASTQ, same order as the FASTQs (fq1 fq2 [fq3]).
+# Layouts differ between kits: check your kit's manual. Syntax: fgbio "Read Structures" wiki.
+#   3M2S+T = 3 bp UMI, 2 bp skipped, then template
+read_structures: ["3M2S+T", "3M2S+T"]
+
+# ---- resources --------------------------------------------------------------
+java_mem: 4g
+samtools_sort_mem: 1G
+
+# ---- UMI grouping and consensus ----------------------------------------------
+group_umis:
+  strategy: Paired             # Identity | Edit | Adjacency | Paired (Paired = duplex UMIs, see README)
+  edits: 1                        # max mismatches between UMIs of the same molecule
+
+consensus_min_reads: 1            # reads needed to build a consensus read
+
+filter:
+  min_reads: 1                    # reads per molecule to keep (check qc/*.family_size.txt before raising)
+  min_base_quality: 20
+  max_no_call_fraction: 0.1
+
+# ---- coverage ---------------------------------------------------------------
+mosdepth:
+  mapq: 20
+  thresholds: "1,10,20,50,100,500"

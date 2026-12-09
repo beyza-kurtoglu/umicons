@@ -1,0 +1,3 @@
+sample	fq1	fq2	fq3	library	read_structures	target_bed
+.....	......_1.fq.gz	..........._2.fq.gz		your_kit_name		
+#you don't have to specify target_bed and read_structures if you did in config.yaml
