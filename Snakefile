@@ -9,6 +9,8 @@ ENV = "envs/umi.yaml"
 JAVA = f"-Xmx{config['java_mem']}"
 TMP = config["tmp_dir"]
 KINDS = ["before_umi", "after_umi"]
+DUPLEX = config["group_umis"]["strategy"] == "Paired"
+CONSENSUS_TOOL = "CallDuplexConsensusReads" if DUPLEX else "CallMolecularConsensusReads"
 
 # ------------------------------------------------------------------ samples
 samples = pd.read_csv(config["samples"], sep="\t", dtype=str, keep_default_na=False)
@@ -230,15 +232,15 @@ rule call_consensus:
         temp(f"{B}.consensus.unmapped.bam"),
     params:
         java=JAVA,
+        tool=CONSENSUS_TOOL,
         min_reads=config["consensus_min_reads"],
     conda:
         ENV
     log:
         f"{OUT}/logs/{{sample}}.call_consensus.log",
     shell:
-        "fgbio {params.java} CallMolecularConsensusReads "
+        "fgbio {params.java} {params.tool} "
         "-i {input} -o {output} -M {params.min_reads} 2> {log}"
-
 
 # --------------------------------- alignment 2: consensus reads (they have no positions)
 rule align_consensus:
