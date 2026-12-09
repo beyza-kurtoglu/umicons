@@ -110,6 +110,4 @@ Built on fgbio, bwa, samtools, mosdepth and Snakemake; please cite them if you u
 
 ## License
 
-## License
-
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
