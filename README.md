@@ -94,7 +94,9 @@ mosdepth has no median in its summary, so it is read from `region.dist.txt`. Eac
 ## Limitations
 
 - Paired-end data only; one FASTQ pair per sample (merge lanes first).
-- Single-strand UMIs. For duplex UMIs, set `group_umis.strategy: Paired` and replace `CallMolecularConsensusReads` with `CallDuplexConsensusReads` (not implemented here).
+- Paths to the reference and FASTQ files must not contain spaces or special characters such as parentheses.
+- Single-strand and duplex UMIs are both supported and chosen with `group_umis.strategy`. `Identity`, `Edit` and `Adjacency` use `CallMolecularConsensusReads`; `Paired` (duplex) uses `CallDuplexConsensusReads`. Duplex needs a UMI on both reads, so the `RX` tag has the form `ACG-TTA`.
+- A duplex consensus needs reads from both strands of the same molecule, so depth after UMI collapsing is lower than with single-strand UMIs. Set `consensus_min_reads` and `filter.min_reads` for duplex (for example `"3 1 1"`) after checking `qc/<sample>.family_size.txt`.
 - Variant calling is not included; the workflow stops at consensus BAMs and depth.
 - If fgbio reports a missing sequence dictionary, create it: `samtools dict reference.fna -o reference.dict`.
 
