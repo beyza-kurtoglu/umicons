@@ -29,7 +29,8 @@ Why two alignments? Alignment 1 gives the raw reads a position so reads from the
 ## Quick start
 
 ```bash
-git clone <this repo> && cd somatic-umi-pipeline
+git clone https://github.com/beyza-kurtoglu/umicons.git
+cd umicons
 # 1. edit config/config.yaml  (reference, library, read structure, target BED)
 # 2. edit config/samples.tsv  (one row per sample)
 snakemake -n                          # dry run
