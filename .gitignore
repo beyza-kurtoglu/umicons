@@ -1,0 +1,14 @@
+# patient / sequencing data: never commit
+data/
+results/
+tmp/
+*.bam
+*.bai
+*.cram
+*.fq.gz
+*.fastq.gz
+*.vcf
+*.vcf.gz
+
+.snakemake/
+__pycache__/

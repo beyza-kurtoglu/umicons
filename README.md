@@ -36,7 +36,7 @@ snakemake -n                          # dry run
 snakemake --cores 8 --use-conda       # run
 ```
 
-Requirements: [Snakemake](https://snakemake.readthedocs.io) 7 or newer, and either conda/mamba (`--use-conda` installs fgbio, bwa, samtools and mosdepth from `workflow/envs/umi.yaml`) or an environment that already has them. Run without `--use-conda` in that case. Intermediate BAMs are deleted automatically; keep them with `--notemp`.
+Requirements: [Snakemake](https://snakemake.readthedocs.io) 7 or newer, and either conda/mamba (`--use-conda` installs fgbio, bwa, samtools and mosdepth from `envs/umi.yaml`) or an environment that already has them. Run without `--use-conda` in that case. Intermediate BAMs are deleted automatically; keep them with `--notemp`.
 
 ## Inputs
 
