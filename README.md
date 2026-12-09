@@ -110,4 +110,6 @@ Built on fgbio, bwa, samtools, mosdepth and Snakemake; please cite them if you u
 
 ## License
 
-Add a license file before publishing (for example MIT).
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
