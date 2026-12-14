@@ -54,6 +54,42 @@ Requirements: [Snakemake](https://snakemake.readthedocs.io) 7 or newer, and eith
 
 Empty cells use the config default, so one run can mix kits, UMI layouts and panels.
 
+## Filtering Parameters
+
+The stringency of the results is controlled by two parameters: the minimum mapping quality (MQ) and the minimum read support required to build a UMI consensus. Both are configurable, so each laboratory can tune them to its own procedures, validation data, and sensitivity requirements.
+
+### Mapping Quality (MQ)
+
+Reads with a mapping quality below the chosen threshold are excluded.
+
+| MQ | Stringency | Characteristics |
+|----|------------|-----------------|
+| 20 | Permissive | Retains more reads and maximizes sensitivity, with a higher risk of false positives, particularly in repetitive or low-complexity regions. |
+| 30 | Balanced | Suitable for most routine analyses. |
+| 40 | Strict | Retains only confidently aligned reads and maximizes specificity, at the cost of potentially missing some true variants. |
+
+### Minimum Reads
+
+Specified as three values, `<total> <better strand> <worse strand>`, which define the minimum read support needed to accept a UMI consensus.
+
+| Setting | Requirement | Stringency |
+|---------|-------------|------------|
+| `1 1 0` | A single read is sufficient; duplex support is not required. | Most permissive |
+| `2 2 0` | At least two reads; single-strand support is sufficient. | Moderate |
+| `2 1 1` | At least two reads, with at least one from each strand (duplex support required). | Strict |
+| `3 2 1` | Higher read support together with duplex support. | Very strict |
+
+Higher thresholds reduce false positives but may also remove true low-frequency signal, especially in samples with limited input or low coverage. In other words, stricter settings favor specificity, while more permissive settings favor sensitivity.
+
+### Configuration
+
+All parameters are defined in `config.yaml`, the same file in which the paths to the reference genome, the BED file, and other inputs are specified.
+
+- **Mapping quality:** set `min_map_q` and `mapq` to the desired MQ value (20, 30, or 40).
+- **Minimum reads:** set `consensus_min_reads` and `min_reads` to the desired read-support values (for example, `1 1 0` or `2 2 0`).
+
+In addition, the selected mapping quality must be specified in the `group_umis` rule of the `Snakefile`. Please ensure that this value is consistent with the one set in `config.yaml`.
+
 ### Using a different library / kit
 
 1. Set `library` to any label you like (it is written to the BAM read group and to the output tables).
